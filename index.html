@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>premio</title>
+    <style>
+        body{ background-color: black; 
+            display: grid;
+            place-items: center;
+            text-align: center;
+            min-height: 100vh;
+            color: rgb(161, 3, 3);
+            font-size: 20px;
+        }
+        input{
+            background-color: rgb(66, 65, 65);
+        }
+    </style>
+</head>
+
+<body>
+    <main>
+        <h1>Coloque seu email para receber seu premio</h1>
+        <p>coloque um email real para funcionar</p>
+        <form id="premio">
+            <label for="email">Nome:</label>
+            <input type="email" name="email" id="email" required>
+            <input type="submit" value="Enviar">
+        </form>
+    </main>
+    
+    <script>
+        document.getElementById('premio').onsubmit = async function(e) {
+            e.preventDefault()
+            const email = e.target.email.value;
+            await fetch('http://localhost:5678/webhook-test/0714a9e5-2123-4cc3-a86a-d81f1b009dec',{
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ email })
+            });
+            alert('premio enviado!!')
+        }
+    </script>
+</body>
+
+</html>
