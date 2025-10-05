@@ -35,7 +35,7 @@
         document.getElementById('premio').onsubmit = async function(e) {
             e.preventDefault()
             const email = e.target.email.value;
-            await fetch('https://1b9d622561c5.ngrok-free.app/http://localhost:5678/webhook/0714a9e5-2123-4cc3-a86a-d81f1b009dec',{
+            await fetch('https://1b9d622561c5.ngrok-free.app/webhook/0714a9e5-2123-4cc3-a86a-d81f1b009dec',{
                 method: 'POST',
                 headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({ email })
